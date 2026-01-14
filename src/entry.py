@@ -156,7 +156,7 @@ def process_dir(
             args,
         )
         if args["setLayout"]:
-            show_template_layouts(omr_files, template, tuning_config)
+            show_template_layouts(omr_files, template, tuning_config, output_dir)
         else:
             process_files(
                 omr_files,
@@ -185,7 +185,11 @@ def process_dir(
         )
 
 
-def show_template_layouts(omr_files, template, tuning_config):
+def show_template_layouts(omr_files, template, tuning_config, output_dir):
+    layout_output_dir = output_dir.joinpath("Layouts")
+    if not layout_output_dir.exists():
+        layout_output_dir.mkdir(parents=True, exist_ok=True)
+
     for file_path in omr_files:
         file_name = file_path.name
         file_path = str(file_path)
@@ -196,6 +200,11 @@ def show_template_layouts(omr_files, template, tuning_config):
         template_layout = template.image_instance_ops.draw_template_layout(
             in_omr, template, shifted=False, border=2
         )
+
+        save_path = layout_output_dir.joinpath(file_name)
+        cv2.imwrite(str(save_path), template_layout)
+        logger.info(f"Saved layout image to: {save_path}")
+
         InteractionUtils.show(
             f"Template Layout: {file_name}", template_layout, 1, 1, config=tuning_config
         )
@@ -286,6 +295,44 @@ def process_files(
             logger.info(
                 f"(/{files_counter}) Graded with score: {round(score, 2)}\t for file: '{file_id}'"
             )
+            
+            # Drawing the score on file
+            draw_score_config = evaluation_config.outputs_configuration.get(
+                "draw_score", {}
+            )
+            if (
+                draw_score_config.get("enabled", False)
+                and tuning_config.outputs.save_detections
+            ):
+                # TODO: use proper color from config
+                # int(tuning_config.dimensions.processing_width)
+                # int(tuning_config.dimensions.processing_height)
+                # position = (50, 200)
+                position = draw_score_config.get("position", [50, 50])
+                cv2.putText(
+                    final_marked,
+                    f"Score: {score}",
+                    (int(position[0]), int(position[1])),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    float(draw_score_config.get("size", 2)),
+                    (0, 0, 255),  # Red color
+                    5,
+                )
+                save_dir = outputs_namespace.paths.save_marked_dir
+                # Note: ignoring multi_roll path adjustment for now as variable is not captured
+                image_path = str(save_dir.joinpath(file_id))
+                ImageUtils.save_img(image_path, final_marked)
+                
+                if tuning_config.outputs.show_image_level >= 2:
+                    InteractionUtils.show(
+                        f"Score Board : '{file_id}'",
+                        ImageUtils.resize_util_h(
+                           final_marked, int(tuning_config.dimensions.display_height * 1.3)
+                        ),
+                        1,
+                        1,
+                        config=tuning_config,
+                    )
         else:
             logger.info(f"(/{files_counter}) Processed file: '{file_id}'")
 
