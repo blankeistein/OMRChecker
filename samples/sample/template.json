@@ -1,0 +1,90 @@
+{
+  "templateDimensions": [
+    1800,
+    2646
+  ],
+  "bubbleDimensions": [
+    38,
+    38
+  ],
+  "fieldBlocks": {
+    "MCQ_Block_1": {
+      "origin": [
+        155,
+        468
+      ],
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubblesGap": 58,
+      "labelsGap": 55,
+      "bubbleFieldType": "QTYPE_MCQ4",
+      "fieldLabels": [
+        "q1..12"
+      ]
+    },
+    "MCQ_Block_2": {
+      "origin": [
+        594,
+        468
+      ],
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubblesGap": 58,
+      "labelsGap": 55,
+      "bubbleFieldType": "QTYPE_MCQ4",
+      "fieldLabels": [
+        "q13..24"
+      ]
+    },
+    "MCQ_Block_3": {
+      "origin": [
+        1029,
+        468
+      ],
+      "bubblesGap": 58,
+      "labelsGap": 55,
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubbleFieldType": "QTYPE_MCQ4",
+      "fieldLabels": [
+        "q25..36"
+      ]
+    },
+    "MCQ_Block_4": {
+      "origin": [
+        1465,
+        468
+      ],
+      "fieldDetectionType": "BUBBLES_THRESHOLD",
+      "bubbleFieldType": "QTYPE_MCQ4",
+      "bubblesGap": 58,
+      "labelsGap": 55,
+      "fieldLabels": [
+        "q37..48"
+      ]
+    }
+  },
+  "preProcessors": [
+    {
+      "name": "CropPage",
+      "options": {
+        "morphKernel": [
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "name": "CropOnMarkers",
+      "options": {
+        "type": "FOUR_MARKERS",
+        "referenceImage": "marker 3.jpg",
+        "markerDimensions": [
+          35,
+          35
+        ],
+        "processingImageShape": [
+          800,
+          544
+        ]
+      }
+    }
+  ]
+}

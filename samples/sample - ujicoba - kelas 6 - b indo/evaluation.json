@@ -1,0 +1,89 @@
+{
+  "source_type": "local",
+  "options": {
+    "questions_in_order": [
+      "q1..7",
+      "q8..15",
+      "q16..23",
+      "q24..30",
+      "q31..35"
+    ],
+    "answers_in_order": [
+      "B",
+      "C",
+      "B",
+      "A",
+      "B",
+      "A",
+      "B",
+      "B",
+      "B",
+      "D",
+      "A",
+      "B",
+      "A",
+      "A",
+      "C",
+      "B",
+      "B",
+      "C",
+      "B",
+      "B",
+      "A",
+      "C",
+      "D",
+      "A",
+      "B",
+      "C",
+      "B",
+      "D",
+      "B",
+      "B",
+      "C",
+      "C",
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  "marking_schemes": {
+    "DEFAULT": {
+      "correct": "1",
+      "incorrect": "0",
+      "unmarked": "0"
+    }
+  },
+  "outputs_configuration": {
+    "draw_answers_summary": {
+      "enabled": true,
+      "position": [
+        212,
+        2378
+      ],
+      "size": 1.5,
+      "answers_summary_format_string": "Benar: {correct} | Salah: {incorrect} | Tidak Dijawab: {unmarked}"
+    },
+    "draw_question_verdicts": {
+      "enabled": true,
+      "verdict_colors": {
+        "correct": "green",
+        "neutral": "#000000",
+        "incorrect": "#f63049",
+        "bonus": "#00DDDD"
+      },
+      "verdict_symbol_colors": {
+        "positive": "#75b06f",
+        "neutral": "#000000",
+        "negative": "#d02752",
+        "bonus": "#000000"
+      },
+      "draw_answer_groups": {
+        "enabled": true
+      }
+    },
+    "should_explain_scoring": false,
+    "draw_detected_bubble_texts": {
+      "enabled": false
+    }
+  }
+}
